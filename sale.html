@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velus Fashion - Khuyến mãi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-bar">
+            <a href="homepage.html" class="logo">VELUS<span>Fashion</span></a>
+            <ul class="nav-menu">
+                <li><a href="homepage.html">Trang chủ</a></li>
+                <li><a href="sale.html" class="active">Khuyến mãi</a></li>
+                <li id="adminMenu" style="display: none;"><a href="admin.html">Quản trị</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" onclick="toggleSearch()"></i>
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+                <i class="fas fa-sign-out-alt" onclick="handleLogout()" style="cursor:pointer; margin-left:10px;"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="back-to-home">
+            <a href="homepage.html" class="back-home-btn"><i class="fas fa-home"></i> Trang chủ</a>
+        </div>
+
+        <div class="sale-banner">
+            <h1>🔥 SALE LÊN ĐẾN 50% 🔥</h1>
+            <p>Thời gian có hạn, mua ngay kẻo lỡ!</p>
+        </div>
+
+        <section class="products">
+            <h2 class="section-title">Sản phẩm giảm giá</h2>
+            <div class="product-grid" id="saleProductsGrid">
+                <p style="text-align:center; width:100%;">Đang tải sản phẩm...</p>
+            </div>
+        </section>
+
+        <div class="coupon-section">
+            <h2 class="section-title">Mã giảm giá</h2>
+            <div class="coupon-grid">
+                <div class="coupon-card">
+                    <span class="coupon-discount">30K</span>
+                    <div>
+                        <p>Mã: <strong>VELUS30</strong></p>
+                        <button onclick="copyCoupon('VELUS30')">Copy</button>
+                    </div>
+                </div>
+                <div class="coupon-card">
+                    <span class="coupon-discount">50K</span>
+                    <div>
+                        <p>Mã: <strong>VELUS50</strong></p>
+                        <button onclick="copyCoupon('VELUS50')">Copy</button>
+                    </div>
+                </div>
+                <div class="coupon-card">
+                    <span class="coupon-discount">100K</span>
+                    <div>
+                        <p>Mã: <strong>VELUS100</strong></p>
+                        <button onclick="copyCoupon('VELUS100')">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showTab('login')">Đăng nhập</button>
+                <button class="auth-tab" onclick="showTab('register')">Đăng ký</button>
+            </div>
+
+            <div id="loginForm" class="auth-form active">
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPass" placeholder="Mật khẩu">
+                <button class="btn" onclick="handleLogin()">Đăng nhập</button>
+            </div>
+
+            <div id="registerForm" class="auth-form">
+                <input type="text" id="regName" placeholder="Họ tên">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="text" id="regPhone" placeholder="Số điện thoại">
+                <input type="password" id="regPass" placeholder="Mật khẩu">
+                <button class="btn" onclick="handleRegister()">Đăng ký</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSearch()">&times;</span>
+            <h3>Tìm kiếm</h3>
+            <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm..." onkeyup="searchProducts()">
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Velus Fashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

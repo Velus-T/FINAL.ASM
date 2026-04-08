@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velus Fashion - Đăng nhập</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-left">
+                <h1>VELUS</h1>
+                <p>Thời trang đẳng cấp - Phong cách khác biệt</p>
+                <div class="features">
+                    <div><i class="fas fa-check-circle"></i> <span>Sản phẩm chất lượng cao</span></div>
+                    <div><i class="fas fa-truck"></i> <span>Miễn phí vận chuyển</span></div>
+                    <div><i class="fas fa-undo-alt"></i> <span>Đổi trả 30 ngày</span></div>
+                    <div><i class="fas fa-shield-alt"></i> <span>Thanh toán an toàn</span></div>
+                    <div><i class="fas fa-headset"></i> <span>Hỗ trợ 24/7</span></div>
+                </div>
+            </div>
+            <div class="auth-right">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showTab('login')">Đăng nhập</button>
+                    <button class="auth-tab" onclick="showTab('register')">Đăng ký</button>
+                </div>
+
+                <form id="loginForm" class="auth-form active">
+                    <h2>Chào mừng trở lại!</h2>
+                    <p>Vui lòng đăng nhập để tiếp tục mua sắm</p>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPass" placeholder="Mật khẩu" required>
+                    <div class="form-options">
+                        <label><input type="checkbox"> Ghi nhớ đăng nhập</label>
+                        <a href="#">Quên mật khẩu?</a>
+                    </div>
+                    <button type="button" onclick="handleLogin()">Đăng nhập</button>
+                    <div class="demo">
+                        <i class="fas fa-info-circle"></i> Demo: test@test.com / 123456
+                    </div>
+                </form>
+
+                <form id="registerForm" class="auth-form">
+                    <h2>Tạo tài khoản mới</h2>
+                    <p>Đăng ký ngay để nhận nhiều ưu đãi hấp dẫn</p>
+                    <div class="form-row">
+                        <input type="text" id="regName" placeholder="Họ và tên" required>
+                        <input type="email" id="regEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="tel" id="regPhone" placeholder="Số điện thoại" required>
+                        <input type="password" id="regPass" placeholder="Mật khẩu" required>
+                    </div>
+                    <div class="form-options">
+                        <label><input type="checkbox" required> Tôi đồng ý với điều khoản</label>
+                    </div>
+                    <button type="button" onclick="handleRegister()">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-row">
+                <div class="footer-col">
+                    <h3>VELUS Fashion</h3>
+                    <p>Thời trang đẳng cấp - Phong cách khác biệt</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="homepage.html">Trang chủ</a></li>
+                        <li><a href="sale.html">Khuyến mãi</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hỗ trợ</h3>
+                    <ul>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên hệ</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> 1900 1234</li>
+                        <li><i class="fas fa-envelope"></i> contact@velus.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Velus Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+// Ghi đè hàm handleLogin để đảm bảo cập nhật currentUser
+async function handleLogin() {
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPass").value;
+
+    if (!email || !pass) {
+        alert("Vui lòng nhập email và mật khẩu");
+        return;
+    }
+
+    try {
+        let res = await fetch("api/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password: pass }),
+        });
+
+        let data = await res.json();
+
+        if (data.success && data.user) {
+            // Lưu vào localStorage
+            localStorage.setItem("currentUser", JSON.stringify(data.user));
+            
+            // Cập nhật biến currentUser toàn cục
+            window.currentUser = data.user;
+            
+            console.log("Đăng nhập thành công:", data.user);
+            alert("Đăng nhập thành công!");
+            window.location.href = "homepage.html";
+        } else {
+            alert("Sai email hoặc mật khẩu!");
+        }
+    } catch (e) {
+        console.error("Lỗi đăng nhập:", e);
+        alert("Lỗi kết nối đến server!");
+    }
+}
+
+// Ghi đè hàm handleRegister
+async function handleRegister() {
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let phone = document.getElementById("regPhone").value;
+    let pass = document.getElementById("regPass").value;
+
+    if (!name || !email || !phone || !pass) {
+        alert("Vui lòng điền đầy đủ thông tin");
+        return;
+    }
+
+    if (pass.length < 6) {
+        alert("Mật khẩu phải có ít nhất 6 ký tự");
+        return;
+    }
+
+    try {
+        let res = await fetch("api/register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, phone, password: pass }),
+        });
+
+        let data = await res.json();
+
+        if (data.success) {
+            localStorage.setItem("currentUser", JSON.stringify(data.user));
+            window.currentUser = data.user;
+            alert("Đăng ký thành công!");
+            window.location.href = "homepage.html";
+        } else {
+            alert(data.message || "Đăng ký thất bại!");
+        }
+    } catch (e) {
+        console.error("Lỗi đăng ký:", e);
+        alert("Lỗi kết nối đến server!");
+    }
+}
+</script>
+</body>
+
+</html>

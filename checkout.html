@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velus Fashion - Thanh toán</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-bar">
+            <a href="homepage.html" class="logo">VELUS<span>Fashion</span></a>
+            <div class="nav-icons">
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="back-to-home">
+            <a href="homepage.html" class="back-home-btn"><i class="fas fa-home"></i> Trang chủ</a>
+        </div>
+
+        <div class="checkout-container">
+            <h1 class="checkout-title">Thanh toán</h1>
+
+            <div class="checkout-steps">
+                <div class="step active" id="step1Indicator">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Thông tin</div>
+                </div>
+                <div class="step" id="step2Indicator">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Thanh toán</div>
+                </div>
+                <div class="step" id="step3Indicator">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Xác nhận</div>
+                </div>
+            </div>
+
+            <div class="checkout-step active" id="step1">
+                <div class="checkout-card">
+                    <h2>Thông tin giao hàng</h2>
+                    <form id="shippingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Họ và tên *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Địa chỉ *</label>
+                            <input type="text" id="address" placeholder="Số nhà, tên đường" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Thành phố *</label>
+                                <select id="city" required>
+                                    <option value="">Chọn thành phố</option>
+                                    <option value="Hà Nội">Hà Nội</option>
+                                    <option value="TP.HCM">TP. Hồ Chí Minh</option>
+                                    <option value="Đà Nẵng">Đà Nẵng</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Quận/Huyện *</label>
+                                <input type="text" id="district" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú</label>
+                            <textarea id="note" rows="3" placeholder="Ghi chú về đơn hàng..."></textarea>
+                        </div>
+                        <button type="button" class="btn-next" onclick="nextStep(2)">Tiếp tục</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="checkout-step" id="step2">
+                <div class="checkout-card">
+                    <h2>Phương thức thanh toán</h2>
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <div class="payment-method-content">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>
+                                    <h3>Thanh toán khi nhận hàng (COD)</h3>
+                                    <p>Bạn chỉ thanh toán khi nhận được hàng</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="bank">
+                            <div class="payment-method-content">
+                                <i class="fas fa-university"></i>
+                                <div>
+                                    <h3>Chuyển khoản ngân hàng</h3>
+                                    <p>Chuyển khoản qua tài khoản ngân hàng</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn-prev" onclick="prevStep(1)">Quay lại</button>
+                        <button class="btn-next" onclick="nextStep(3)">Tiếp tục</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-step" id="step3">
+                <div class="checkout-card">
+                    <h2>Xác nhận đơn hàng</h2>
+                    <div class="order-summary" id="orderSummary"></div>
+                    <div class="step-buttons">
+                        <button class="btn-prev" onclick="prevStep(2)">Quay lại</button>
+                        <button class="btn-place-order" onclick="placeOrder()">Đặt hàng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-row">
+                <div class="footer-col">
+                    <h3>VELUS Fashion</h3>
+                    <p>Thời trang đẳng cấp - Phong cách khác biệt</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="homepage.html">Trang chủ</a></li>
+                        <li><a href="sale.html">Khuyến mãi</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hỗ trợ</h3>
+                    <ul>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên hệ</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> 1900 1234</li>
+                        <li><i class="fas fa-envelope"></i> contact@velus.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Velus Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+    <script>
+    // Biến lưu thông tin user
+    let currentUser = null;
+    let cart = [];
+    
+    // ==================== KIỂM TRA ĐĂNG NHẬP ====================
+    async function checkLoginStatus() {
+        try {
+            let res = await fetch("api/check_session.php");
+            let data = await res.json();
+            
+            if (data.logged_in && data.user) {
+                currentUser = data.user;
+                localStorage.setItem("currentUser", JSON.stringify(currentUser));
+                
+                // Tự động điền thông tin user vào form
+                document.getElementById("fullName").value = currentUser.name || "";
+                document.getElementById("phone").value = currentUser.phone || "";
+                document.getElementById("email").value = currentUser.email || "";
+                
+                console.log("Đã đăng nhập:", currentUser.name);
+                return true;
+            } else {
+                // Thử lấy từ localStorage
+                let localUser = localStorage.getItem("currentUser");
+                if (localUser) {
+                    currentUser = JSON.parse(localUser);
+                    document.getElementById("fullName").value = currentUser.name || "";
+                    document.getElementById("phone").value = currentUser.phone || "";
+                    document.getElementById("email").value = currentUser.email || "";
+                    console.log("Lấy từ localStorage:", currentUser.name);
+                    return true;
+                } else {
+                    console.log("Chưa đăng nhập");
+                    return false;
+                }
+            }
+        } catch(e) {
+            console.error("Lỗi kiểm tra đăng nhập:", e);
+            return false;
+        }
+    }
+    
+    // ==================== LẤY GIỎ HÀNG ====================
+    async function loadCart() {
+        try {
+            let res = await fetch("api/cart.php?action=get");
+            let data = await res.json();
+            if (data.success && data.cart) {
+                cart = data.cart;
+                console.log("Đã tải giỏ hàng, số lượng:", cart.length);
+            }
+        } catch(e) {
+            console.error("Lỗi tải giỏ hàng:", e);
+        }
+    }
+    
+    // ==================== KHỞI TẠO ====================
+    document.addEventListener("DOMContentLoaded", async function() {
+        console.log("Checkout page loaded");
+        
+        // Kiểm tra đăng nhập
+        let isLoggedIn = await checkLoginStatus();
+        
+        if (!isLoggedIn) {
+            alert("Vui lòng đăng nhập để thanh toán");
+            window.location.href = "index.html";
+            return;
+        }
+        
+        // Load giỏ hàng
+        await loadCart();
+        
+        // Cập nhật lại biến toàn cục cho script.js
+        window.currentUser = currentUser;
+        window.cart = cart;
+    });
+    </script>
+</body>
+
+</html>

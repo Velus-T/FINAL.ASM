@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velus Fashion - Trang cá nhân</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-bar">
+            <a href="homepage.html" class="logo">VELUS<span>Fashion</span></a>
+            <ul class="nav-menu">
+                <li><a href="homepage.html">Trang chủ</a></li>
+                <li><a href="sale.html">Khuyến mãi</a></li>
+                <li id="adminMenu" style="display: none;"><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" onclick="toggleSearch()"></i>
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="back-to-home">
+            <a href="homepage.html" class="back-home-btn"><i class="fas fa-home"></i> Trang chủ</a>
+        </div>
+
+        <div class="profile-container">
+            <!-- Tab navigation -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" onclick="showProfileTab('info')">
+                    <i class="fas fa-user"></i> Thông tin cá nhân
+                </button>
+                <button class="profile-tab" onclick="showProfileTab('orders')">
+                    <i class="fas fa-shopping-bag"></i> Đơn hàng của tôi
+                </button>
+            </div>
+
+            <!-- Tab Thông tin cá nhân -->
+            <div id="infoTab" class="profile-tab-content active">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2>Thông tin cá nhân</h2>
+                    
+                    <div class="profile-info">
+                        <div class="info-group">
+                            <label><i class="fas fa-user"></i> Họ và tên</label>
+                            <p id="profileName">Đang tải...</p>
+                        </div>
+                        <div class="info-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <p id="profileEmail">Đang tải...</p>
+                        </div>
+                        <div class="info-group">
+                            <label><i class="fas fa-phone"></i> Số điện thoại</label>
+                            <p id="profilePhone">Đang tải...</p>
+                        </div>
+                        <div class="info-group">
+                            <label><i class="fas fa-shield-alt"></i> Vai trò</label>
+                            <p id="profileRole">Đang tải...</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn-edit-profile" onclick="showEditProfileForm()">
+                            <i class="fas fa-edit"></i> Chỉnh sửa thông tin
+                        </button>
+                        <button class="btn-change-password" onclick="showChangePasswordForm()">
+                            <i class="fas fa-key"></i> Đổi mật khẩu
+                        </button>
+                        <button class="logout-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Lịch sử đơn hàng -->
+            <div id="ordersTab" class="profile-tab-content">
+                <div class="orders-card">
+                    <h2><i class="fas fa-shopping-bag"></i> Lịch sử đơn hàng</h2>
+                    <div id="ordersList" class="orders-list">
+                        <p style="text-align:center; padding:2rem;">Đang tải đơn hàng...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal chỉnh sửa thông tin -->
+        <div id="editProfileModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEditProfileModal()">&times;</span>
+                <h2>Chỉnh sửa thông tin</h2>
+                <form id="editProfileForm" onsubmit="updateProfile(event)">
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                    <button type="submit" class="btn-save">Cập nhật</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal đổi mật khẩu -->
+        <div id="changePasswordModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeChangePasswordModal()">&times;</span>
+                <h2>Đổi mật khẩu</h2>
+                <form id="changePasswordForm" onsubmit="changePassword(event)">
+                    <div class="form-group">
+                        <label>Mật khẩu hiện tại</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu mới</label>
+                        <input type="password" id="newPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Xác nhận mật khẩu mới</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn-save">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal chi tiết đơn hàng -->
+        <div id="orderDetailModal" class="modal">
+            <div class="modal-content modal-lg">
+                <span class="close" onclick="closeOrderDetailModal()">&times;</span>
+                <h2>Chi tiết đơn hàng</h2>
+                <div id="orderDetailContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-row">
+                <div class="footer-col">
+                    <h3>VELUS Fashion</h3>
+                    <p>Thời trang đẳng cấp - Phong cách khác biệt</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="homepage.html">Trang chủ</a></li>
+                        <li><a href="sale.html">Khuyến mãi</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hỗ trợ</h3>
+                    <ul>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên hệ</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> 1900 1234</li>
+                        <li><i class="fas fa-envelope"></i> contact@velus.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Velus Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSearch()">&times;</span>
+            <h3>Tìm kiếm sản phẩm</h3>
+            <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm..." onkeyup="searchProducts()">
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    
+    <script>
+    // Biến lưu thông tin user hiện tại
+    let currentUserProfile = null;
+    let userOrders = [];
+
+    // ==================== CHUYỂN TAB ====================
+    function showProfileTab(tab) {
+        // Cập nhật tab active
+        document.querySelectorAll('.profile-tab').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Hiển thị nội dung tương ứng
+        if (tab === 'info') {
+            document.getElementById('infoTab').classList.add('active');
+            document.getElementById('ordersTab').classList.remove('active');
+        } else {
+            document.getElementById('infoTab').classList.remove('active');
+            document.getElementById('ordersTab').classList.add('active');
+            loadOrders(); // Tải đơn hàng khi chuyển sang tab orders
+        }
+    }
+
+    // ==================== TẢI ĐƠN HÀNG ====================
+    function loadOrders() {
+        let orders = localStorage.getItem("orders");
+        if (orders) {
+            userOrders = JSON.parse(orders);
+            // Lọc đơn hàng của user hiện tại (theo email)
+            userOrders = userOrders.filter(order => 
+                order.shippingInfo && order.shippingInfo.email === currentUserProfile.email
+            );
+            displayOrders();
+        } else {
+            document.getElementById("ordersList").innerHTML = '<p style="text-align:center; padding:2rem;">Bạn chưa có đơn hàng nào</p>';
+        }
+    }
+
+    // ==================== HIỂN THỊ DANH SÁCH ĐƠN HÀNG ====================
+    function displayOrders() {
+        let ordersList = document.getElementById("ordersList");
+        
+        if (userOrders.length === 0) {
+            ordersList.innerHTML = '<p style="text-align:center; padding:2rem;">Bạn chưa có đơn hàng nào</p>';
+            return;
+        }
+        
+        // Sắp xếp đơn hàng mới nhất lên đầu
+        userOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        ordersList.innerHTML = userOrders.map(order => `
+            <div class="order-item-card" onclick="showOrderDetail('${order.code}')">
+                <div class="order-header">
+                    <div class="order-code">Mã đơn: ${order.code}</div>
+                    <div class="order-date">${order.date}</div>
+                </div>
+                <div class="order-body">
+                    <div class="order-info">
+                        <p><i class="fas fa-money-bill-wave"></i> ${order.paymentText || order.payment}</p>
+                        <p><i class="fas fa-truck"></i> ${order.shippingInfo ? order.shippingInfo.address + ', ' + order.shippingInfo.district + ', ' + order.shippingInfo.city : 'Đang cập nhật'}</p>
+                    </div>
+                    <div class="order-total-price">
+                        <span>Tổng tiền:</span>
+                        <strong>${order.total.toLocaleString()}đ</strong>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-status ${getStatusClass(order.status)}">${getStatusText(order.status)}</span>
+                    <button class="btn-view-detail" onclick="event.stopPropagation(); showOrderDetail('${order.code}')">Xem chi tiết</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // ==================== HIỂN THỊ CHI TIẾT ĐƠN HÀNG ====================
+    function showOrderDetail(orderCode) {
+        let order = userOrders.find(o => o.code === orderCode);
+        if (!order) return;
+        
+        let detailHTML = `
+            <div class="order-detail">
+                <div class="detail-header">
+                    <h3>Đơn hàng: ${order.code}</h3>
+                    <p>Ngày đặt: ${order.date}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-box"></i> Sản phẩm</h4>
+                    <table class="detail-table">
+                        <thead>
+                            <tr><th>Sản phẩm</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr>
+                        </thead>
+                        <tbody>
+                            ${order.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>x${item.quantity}</td>
+                                    <td>${item.price.toLocaleString()}đ</td>
+                                    <td>${(item.price * item.quantity).toLocaleString()}đ</td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-truck"></i> Thông tin giao hàng</h4>
+                    <p><strong>Người nhận:</strong> ${order.shippingInfo ? order.shippingInfo.fullName : ''}</p>
+                    <p><strong>Số điện thoại:</strong> ${order.shippingInfo ? order.shippingInfo.phone : ''}</p>
+                    <p><strong>Email:</strong> ${order.shippingInfo ? order.shippingInfo.email : ''}</p>
+                    <p><strong>Địa chỉ:</strong> ${order.shippingInfo ? order.shippingInfo.address + ', ' + order.shippingInfo.district + ', ' + order.shippingInfo.city : ''}</p>
+                    <p><strong>Ghi chú:</strong> ${order.shippingInfo && order.shippingInfo.note ? order.shippingInfo.note : 'Không có'}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-credit-card"></i> Thanh toán</h4>
+                    <p><strong>Phương thức:</strong> ${order.paymentText || order.payment}</p>
+                    <p><strong>Tạm tính:</strong> ${order.subtotal.toLocaleString()}đ</p>
+                    <p><strong>Phí vận chuyển:</strong> ${order.shipping === 0 ? "Miễn phí" : order.shipping.toLocaleString() + "đ"}</p>
+                    <p><strong>Tổng cộng:</strong> <span class="total-price">${order.total.toLocaleString()}đ</span></p>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("orderDetailContent").innerHTML = detailHTML;
+        document.getElementById("orderDetailModal").style.display = "block";
+    }
+    
+    function closeOrderDetailModal() {
+        document.getElementById("orderDetailModal").style.display = "none";
+    }
+
+    // ==================== TRẠNG THÁI ĐƠN HÀNG ====================
+    function getStatusText(status) {
+        const statusMap = {
+            'pending': 'Chờ xử lý',
+            'processing': 'Đang xử lý',
+            'shipped': 'Đang giao hàng',
+            'delivered': 'Đã giao',
+            'cancelled': 'Đã hủy'
+        };
+        return statusMap[status] || 'Chờ xử lý';
+    }
+    
+    function getStatusClass(status) {
+        const classMap = {
+            'pending': 'status-pending',
+            'processing': 'status-processing',
+            'shipped': 'status-shipped',
+            'delivered': 'status-delivered',
+            'cancelled': 'status-cancelled'
+        };
+        return classMap[status] || 'status-pending';
+    }
+
+    // ==================== TẢI THÔNG TIN NGƯỜI DÙNG ====================
+    async function loadUserProfile() {
+        try {
+            let res = await fetch("api/profile.php?action=get");
+            let data = await res.json();
+            
+            if (!data.success) {
+                alert("Vui lòng đăng nhập để xem trang cá nhân");
+                window.location.href = "index.html";
+                return;
+            }
+            
+            currentUserProfile = data.user;
+            
+            // Hiển thị thông tin
+            document.getElementById("profileName").innerText = currentUserProfile.name || "Chưa cập nhật";
+            document.getElementById("profileEmail").innerText = currentUserProfile.email || "Chưa cập nhật";
+            document.getElementById("profilePhone").innerText = currentUserProfile.phone || "Chưa cập nhật";
+            
+            let roleText = currentUserProfile.role === "admin" ? "Quản trị viên" : "Khách hàng";
+            let roleClass = currentUserProfile.role === "admin" ? "admin" : "user";
+            document.getElementById("profileRole").innerHTML = `<span class="role-badge ${roleClass}">${roleText}</span>`;
+            
+            // Ẩn/hiện menu admin
+            const adminMenu = document.getElementById("adminMenu");
+            if (adminMenu) {
+                adminMenu.style.display = currentUserProfile.role === "admin" ? "block" : "none";
+            }
+            
+            // Tải đơn hàng nếu đang ở tab orders
+            if (document.getElementById("ordersTab").classList.contains("active")) {
+                loadOrders();
+            }
+            
+        } catch(e) {
+            console.error("Lỗi tải profile:", e);
+            alert("Lỗi tải thông tin");
+            window.location.href = "index.html";
+        }
+    }
+
+    // ==================== HIỂN THỊ FORM CHỈNH SỬA ====================
+    function showEditProfileForm() {
+        document.getElementById("editName").value = currentUserProfile.name || "";
+        document.getElementById("editPhone").value = currentUserProfile.phone || "";
+        document.getElementById("editProfileModal").style.display = "block";
+    }
+
+    function closeEditProfileModal() {
+        document.getElementById("editProfileModal").style.display = "none";
+    }
+
+    // ==================== CẬP NHẬT THÔNG TIN ====================
+    async function updateProfile(event) {
+        event.preventDefault();
+        
+        let name = document.getElementById("editName").value;
+        let phone = document.getElementById("editPhone").value;
+        
+        if (!name || !phone) {
+            alert("Vui lòng điền đầy đủ thông tin");
+            return;
+        }
+        
+        try {
+            let res = await fetch("api/profile.php?action=update", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: name, phone: phone })
+            });
+            
+            let data = await res.json();
+            
+            if (data.success) {
+                alert("Cập nhật thông tin thành công!");
+                closeEditProfileModal();
+                currentUserProfile.name = name;
+                currentUserProfile.phone = phone;
+                document.getElementById("profileName").innerText = name;
+                document.getElementById("profilePhone").innerText = phone;
+                localStorage.setItem("currentUser", JSON.stringify(currentUserProfile));
+            } else {
+                alert(data.message || "Cập nhật thất bại");
+            }
+        } catch(e) {
+            console.error("Lỗi cập nhật:", e);
+            alert("Lỗi kết nối server!");
+        }
+    }
+
+    // ==================== HIỂN THỊ FORM ĐỔI MẬT KHẨU ====================
+    function showChangePasswordForm() {
+        document.getElementById("currentPassword").value = "";
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+        document.getElementById("changePasswordModal").style.display = "block";
+    }
+
+    function closeChangePasswordModal() {
+        document.getElementById("changePasswordModal").style.display = "none";
+    }
+
+    // ==================== ĐỔI MẬT KHẨU ====================
+    async function changePassword(event) {
+        event.preventDefault();
+        
+        let currentPass = document.getElementById("currentPassword").value;
+        let newPass = document.getElementById("newPassword").value;
+        let confirmPass = document.getElementById("confirmPassword").value;
+        
+        if (!currentPass || !newPass || !confirmPass) {
+            alert("Vui lòng điền đầy đủ thông tin");
+            return;
+        }
+        
+        if (newPass.length < 6) {
+            alert("Mật khẩu mới phải có ít nhất 6 ký tự");
+            return;
+        }
+        
+        if (newPass !== confirmPass) {
+            alert("Mật khẩu mới và xác nhận không khớp");
+            return;
+        }
+        
+        try {
+            let res = await fetch("api/profile.php?action=change_password", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    current_password: currentPass, 
+                    new_password: newPass 
+                })
+            });
+            
+            let data = await res.json();
+            
+            if (data.success) {
+                alert("Đổi mật khẩu thành công! Vui lòng đăng nhập lại.");
+                closeChangePasswordModal();
+                await fetch("api/logout.php");
+                localStorage.removeItem("currentUser");
+                window.location.href = "index.html";
+            } else {
+                alert(data.message || "Đổi mật khẩu thất bại");
+            }
+        } catch(e) {
+            console.error("Lỗi đổi mật khẩu:", e);
+            alert("Lỗi kết nối server!");
+        }
+    }
+
+    // ==================== ĐÓNG MODAL KHI CLICK RA NGOÀI ====================
+    window.onclick = function(event) {
+        let editModal = document.getElementById("editProfileModal");
+        let passwordModal = document.getElementById("changePasswordModal");
+        let searchModal = document.getElementById("searchModal");
+        let orderDetailModal = document.getElementById("orderDetailModal");
+        
+        if (event.target === editModal) editModal.style.display = "none";
+        if (event.target === passwordModal) passwordModal.style.display = "none";
+        if (event.target === searchModal) searchModal.style.display = "none";
+        if (event.target === orderDetailModal) orderDetailModal.style.display = "none";
+    };
+
+    // ==================== KHỞI TẠO ====================
+    document.addEventListener("DOMContentLoaded", function() {
+        loadUserProfile();
+    });
+    </script>
+</body>
+
+</html>
